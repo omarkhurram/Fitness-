@@ -2,6 +2,7 @@
 'use strict';
 var $=function(id){return document.getElementById(id)}, esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 var demoStyle=document.createElement('style');demoStyle.textContent=".exercise-demo{margin:10px 0 14px;padding:10px;border:1px solid #34463a;border-radius:10px;background:#0b110d}.demo-heading{font-weight:700;margin-bottom:8px;color:#c6f36b}.exercise-demo video{display:block;width:100%;max-height:320px;object-fit:contain;background:#050805;border-radius:8px}.exercise-demo .small{margin:7px 0 0}.demo-video-frame{position:relative;width:100%;aspect-ratio:16/9}.demo-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:8px}.demo-video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.demo-video-grid video{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}@media(max-width:520px){.demo-video-grid{grid-template-columns:1fr}}\n";demoStyle.textContent+='.warm-bullets,.exercise-warmups ul{margin:8px 0 0;padding-left:22px}.warm-bullets>li,.exercise-warmups li{padding:3px 0;color:#d8e2d8;font-size:13px;line-height:1.45}.warmcheck{display:flex;align-items:flex-start;gap:7px;font-size:13px;line-height:1.45;color:#d8e2d8}.warmcheck input{flex:0 0 auto;margin:3px 0 0}.exercise-warmups{margin:12px 0;padding:10px 12px;border:1px solid #34463a;border-radius:12px;background:#101813}.exercise-warmups>b{display:block;margin:0;color:#c6f36b;font-size:12px;letter-spacing:.04em;text-transform:uppercase}.exercise-warmups ul{margin-top:5px}';document.head.appendChild(demoStyle);
+var workoutUiStyle=document.createElement('style');workoutUiStyle.textContent="\n.exercise-pager{margin:12px 0 14px;padding:14px 16px;border:1px solid #354532;border-radius:16px;background:linear-gradient(130deg,#1a281d,#111914)}\n.pager-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.pager-kicker{font-size:10px;letter-spacing:.14em;font-weight:900;color:#c6f36b}.pager-count{font-size:13px;color:#e5efdf;font-weight:750}\n.pager-track{height:4px;background:#2b392d;border-radius:99px;margin:10px 0 13px;overflow:hidden}.pager-track span{display:block;height:100%;width:0;background:#c6f36b;border-radius:99px;transition:width .2s}\n.pager-controls{display:flex;align-items:center;justify-content:space-between;gap:8px}.pager-controls button{font-size:12px;padding:9px 11px}.pager-controls button:disabled{opacity:.35;cursor:default;transform:none}.pager-swipe-hint{font-size:10px;color:#9ba99f;text-align:center}\n#exercises>.exercise[hidden]{display:none!important}\n.rest-clock{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:120;width:154px;padding:10px;border:1px solid #52664b;border-radius:20px;background:rgba(15,23,18,.96);color:#f3f7f2;box-shadow:0 12px 40px #0009;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}\n.rest-ring-wrap{width:112px;height:112px;position:relative;margin:0 auto 8px}.rest-ring{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}.rest-ring-track,.rest-ring-progress{fill:none;stroke-width:7}.rest-ring-track{stroke:#344336}.rest-ring-progress{stroke:#c6f36b;stroke-linecap:round;transition:stroke-dashoffset .22s linear}.rest-complete .rest-ring-progress{stroke:#9bdc77}\n.rest-ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.rest-label{font-size:9px;letter-spacing:.16em;font-weight:900;color:#a8b6a8}.rest-ring-center strong{font-size:25px;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-.04em}.rest-state{font-size:8px;letter-spacing:.12em;font-weight:850;color:#c6f36b;margin-top:3px}\n.rest-controls{display:flex;justify-content:center;gap:5px}.rest-controls button{padding:7px 8px;font-size:10px;border-radius:9px;min-width:0}.rest-controls #restPause{background:#c6f36b;color:#11170d;border-color:#c6f36b}.rest-reset{display:block;width:100%;padding:5px!important;margin-top:5px;background:transparent!important;border:0!important;color:#9ba99f!important;font-size:10px!important}\n@media(max-width:520px){.rest-clock{right:10px;bottom:calc(10px + env(safe-area-inset-bottom));width:140px;padding:8px;border-radius:18px}.rest-ring-wrap{width:100px;height:100px}.rest-ring-center strong{font-size:23px}.pager-swipe-hint{max-width:110px}}\n";document.head.appendChild(workoutUiStyle);
 var originalDraw=draw;
 state.settings=state.settings||{calorieTarget:2300,proteinTarget:130};
 /* Use the Smith variation for the higher-rep hypertrophy chest day. */
@@ -181,7 +182,102 @@ function enhanceWorkout(){
  });
  document.querySelectorAll('.rest-v2').forEach(function(b){b.onclick=function(){startRest(+b.dataset.rest)}});
 }
-draw=function(){originalDraw();enhanceWorkout()};
+
+/* Single-exercise workout flow. Coaching content and exercise markup remain in the DOM unchanged. */
+var pagerDay=null,pagerIndex=0;
+function mountExercisePager(){
+ var host=$('exercises');if(!host)return;
+ var cards=Array.prototype.slice.call(host.querySelectorAll(':scope > .exercise'));
+ if(!cards.length)return;
+ if(pagerDay!==day){pagerDay=day;pagerIndex=0}
+ pagerIndex=Math.max(0,Math.min(pagerIndex,cards.length-1));
+ host.style.display='block';
+ var old=$('exercisePager');if(old)old.remove();
+ var nav=document.createElement('div');nav.id='exercisePager';nav.className='exercise-pager';
+ nav.innerHTML='<div class="pager-top"><span class="pager-kicker">YOUR SESSION</span><span class="pager-count" id="pagerCount"></span></div><div class="pager-track"><span id="pagerFill"></span></div><div class="pager-controls"><button type="button" id="pagerPrev" aria-label="Previous exercise">← Previous</button><span class="pager-swipe-hint">Swipe to move between exercises</span><button type="button" id="pagerNext">Next exercise →</button></div>';
+ var first=cards[0];host.insertBefore(nav,first);
+ function show(index){
+  pagerIndex=Math.max(0,Math.min(index,cards.length-1));
+  cards.forEach(function(card,i){card.hidden=i!==pagerIndex;card.setAttribute('aria-hidden',i===pagerIndex?'false':'true')});
+  $('pagerCount').textContent=(pagerIndex+1)+' / '+cards.length+' · '+cards[pagerIndex].querySelector('.row b').textContent;
+  $('pagerFill').style.width=((pagerIndex+1)/cards.length*100)+'%';
+  $('pagerPrev').disabled=pagerIndex===0;
+  $('pagerNext').disabled=pagerIndex===cards.length-1;
+  $('pagerNext').textContent=pagerIndex===cards.length-1?'Session end':'Next exercise →';
+ }
+ $('pagerPrev').onclick=function(){show(pagerIndex-1)};
+ $('pagerNext').onclick=function(){show(pagerIndex+1)};
+ cards.forEach(function(card){
+  var startX=0,startY=0;
+  card.addEventListener('touchstart',function(e){if(!e.touches||!e.touches[0])return;startX=e.touches[0].clientX;startY=e.touches[0].clientY},{passive:true});
+  card.addEventListener('touchend',function(e){
+   if(!e.changedTouches||!e.changedTouches[0])return;
+   var target=e.target;if(target&&target.closest('input,button,select,textarea,video,summary,a'))return;
+   var dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;
+   if(Math.abs(dx)>58&&Math.abs(dx)>Math.abs(dy)*1.25)show(pagerIndex+(dx<0?1:-1));
+  },{passive:true});
+ });
+ show(pagerIndex);
+}
+draw=function(){originalDraw();enhanceWorkout();mountExercisePager()};
+
+/* Deadline-based rest timer: elapsed time is derived from Date.now(), not interval ticks. */
+var REST_TIMER_KEY='trainingHQRestTimer_v1',restTimer=null,restTimerInterval=null,restTimerAlerted=false;
+try{restTimer=JSON.parse(localStorage.getItem(REST_TIMER_KEY)||'null')}catch(e){restTimer=null}
+function persistRestTimer(){try{localStorage.setItem(REST_TIMER_KEY,JSON.stringify(restTimer))}catch(e){}}
+function remainingRestMs(){
+ if(!restTimer)return 0;
+ return restTimer.running?Math.max(0,(restTimer.deadline||0)-Date.now()):Math.max(0,restTimer.remainingMs||0);
+}
+function formatRest(ms){var sec=Math.ceil(ms/1000);return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}
+function ensureRestTimer(){
+ var out=$('restClock');if(out)return out;
+ out=document.createElement('aside');out.id='restClock';out.className='rest-clock';out.setAttribute('aria-label','Rest timer');
+ out.innerHTML='<div class="rest-ring-wrap"><svg class="rest-ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="rest-ring-track" cx="50" cy="50" r="42"></circle><circle class="rest-ring-progress" id="restRingProgress" cx="50" cy="50" r="42"></circle></svg><div class="rest-ring-center"><span class="rest-label">REST</span><strong id="restTime">00:00</strong><span class="rest-state" id="restState">READY</span></div></div><div class="rest-controls"><button type="button" id="restMinus" aria-label="Subtract 15 seconds">−15s</button><button type="button" id="restPause">Pause</button><button type="button" id="restPlus" aria-label="Add 15 seconds">+15s</button></div><button type="button" id="restReset" class="rest-reset">Reset timer</button>';
+ document.body.appendChild(out);
+ $('restMinus').onclick=function(){adjustRest(-15000)};
+ $('restPlus').onclick=function(){adjustRest(15000)};
+ $('restPause').onclick=function(){if(!restTimer)return;if(restTimer.running){restTimer.remainingMs=remainingRestMs();restTimer.running=false;restTimer.deadline=null}else if(restTimer.remainingMs>0){restTimer.running=true;restTimer.deadline=Date.now()+restTimer.remainingMs}persistRestTimer();renderRestTimer()};
+ $('restReset').onclick=function(){restTimer=null;restTimerAlerted=false;persistRestTimer();if(restTimerInterval){clearInterval(restTimerInterval);restTimerInterval=null}out.remove()};
+ return out;
+}
+function adjustRest(delta){
+ if(!restTimer)return;
+ var next=Math.max(0,remainingRestMs()+delta);
+ restTimer.remainingMs=next;
+ if(restTimer.running)restTimer.deadline=Date.now()+next;
+ if(next===0){restTimer.running=false;restTimer.deadline=null}
+ persistRestTimer();renderRestTimer();
+}
+function renderRestTimer(){
+ if(!restTimer)return;
+ var out=ensureRestTimer(),remaining=remainingRestMs();
+ if(restTimer.running&&remaining<=0){
+  restTimer.running=false;restTimer.deadline=null;restTimer.remainingMs=0;persistRestTimer();
+  if(!restTimerAlerted){restTimerAlerted=true;if(navigator.vibrate)navigator.vibrate([150,80,150])}
+ }
+ var total=Math.max(1000,restTimer.durationMs||remaining||1000),ratio=Math.max(0,Math.min(1,remaining/total)),circ=2*Math.PI*42;
+ $('restTime').textContent=formatRest(remaining);
+ $('restRingProgress').style.strokeDasharray=String(circ);
+ $('restRingProgress').style.strokeDashoffset=String(circ*(1-ratio));
+ $('restState').textContent=remaining<=0?'COMPLETE':restTimer.running?'COUNTING DOWN':'PAUSED';
+ $('restPause').textContent=restTimer.running?'Pause':'Resume';
+ out.classList.toggle('rest-complete',remaining<=0);
+}
+function startRest(seconds){
+ var ms=Math.max(1,Number(seconds)||60)*1000;
+ restTimer={durationMs:ms,remainingMs:ms,deadline:Date.now()+ms,running:true,startedAt:Date.now()};
+ restTimerAlerted=false;persistRestTimer();ensureRestTimer();renderRestTimer();
+ if(restTimerInterval)clearInterval(restTimerInterval);
+ restTimerInterval=setInterval(renderRestTimer,250);
+}
+if(restTimer){
+ if(restTimer.running&&remainingRestMs()<=0){restTimer.running=false;restTimer.deadline=null;restTimer.remainingMs=0;persistRestTimer()}
+ ensureRestTimer();renderRestTimer();restTimerInterval=setInterval(renderRestTimer,250);
+}
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&restTimer)renderRestTimer()});
+window.addEventListener('pageshow',function(){if(restTimer)renderRestTimer()});
+
 function startRest(s){clearInterval(window.trainingRest);var left=s;var out=$('restClock');if(!out){out=document.createElement('div');out.id='restClock';out.className='rest-clock';document.body.appendChild(out)}function tick(){out.textContent='REST · '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(left<=0){clearInterval(window.trainingRest);out.textContent='REST COMPLETE';if(navigator.vibrate)navigator.vibrate([150,80,150]);return}left--}tick();window.trainingRest=setInterval(tick,1000)}
 function addTabs(){
  var nav=document.querySelector('nav'),main=document.querySelector('main');
