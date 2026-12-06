@@ -2,6 +2,7 @@
 'use strict';
 var $=function(id){return document.getElementById(id)}, esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 var demoStyle=document.createElement('style');demoStyle.textContent=".exercise-demo{margin:10px 0 14px;padding:10px;border:1px solid #34463a;border-radius:10px;background:#0b110d}.demo-heading{font-weight:700;margin-bottom:8px;color:#c6f36b}.exercise-demo video{display:block;width:100%;max-height:320px;object-fit:contain;background:#050805;border-radius:8px}.exercise-demo .small{margin:7px 0 0}.demo-video-frame{position:relative;width:100%;aspect-ratio:16/9}.demo-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:8px}.demo-video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.demo-video-grid video{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}@media(max-width:520px){.demo-video-grid{grid-template-columns:1fr}}\n";demoStyle.textContent+='.warm-bullets,.exercise-warmups ul{margin:8px 0 0;padding-left:22px}.warm-bullets>li,.exercise-warmups li{padding:3px 0;color:#d8e2d8;font-size:13px;line-height:1.45}.warmcheck{display:flex;align-items:flex-start;gap:7px;font-size:13px;line-height:1.45;color:#d8e2d8}.warmcheck input{flex:0 0 auto;margin:3px 0 0}.exercise-warmups{margin:12px 0;padding:10px 12px;border:1px solid #34463a;border-radius:12px;background:#101813}.exercise-warmups>b{display:block;margin:0;color:#c6f36b;font-size:12px;letter-spacing:.04em;text-transform:uppercase}.exercise-warmups ul{margin-top:5px}';document.head.appendChild(demoStyle);
+var analyticsStyle=document.createElement('style');analyticsStyle.textContent="\n.training-analytics{margin-top:16px}.analytics-heading{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.training-analytics h2{margin-bottom:4px}.training-analytics h3{margin:0 0 5px;font-size:16px}.training-analytics>label{display:block;margin:14px 0 8px}.training-analytics select{display:block;width:100%;margin-top:6px}.analytics-divider{height:1px;background:#29362f;margin:18px 0}.analytics-empty{padding:22px 10px;text-align:center;color:#9ba99f;font-size:13px}.trend-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.trend-summary>div{padding:11px;border:1px solid #29362f;border-radius:12px;background:#0e1511}.trend-summary .small{display:block;font-size:10px}.trend-summary b{display:block;margin-top:4px;font-size:18px;font-variant-numeric:tabular-nums}.trend-summary b small{font-size:10px;color:#9ba99f;font-weight:600}.trend-chart{padding:8px 4px 0;background:#0e1511;border:1px solid #29362f;border-radius:12px}.trend-chart svg{display:block;width:100%;height:auto}.trend-axis{stroke:#59675b;stroke-width:1}.trend-grid{stroke:#29362f;stroke-dasharray:3 4}.trend-line{fill:none;stroke:#c6f36b;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.trend-dot{fill:#c6f36b;stroke:#101811;stroke-width:2}.trend-date{fill:#9ba99f;font-size:9px}.trend-history{margin-top:8px}.trend-row{display:grid;grid-template-columns:75px 1fr auto;gap:8px;padding:7px 2px;border-bottom:1px solid #29362f;font-size:11px;color:#aab7aa}.trend-row b{color:#eaf1e8;font-variant-numeric:tabular-nums}.weekly-bars{height:126px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px;align-items:end;padding:12px 4px 0;border-bottom:1px solid #59675b}.weekly-bar-col{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;min-width:0}.weekly-bar-col>b{font-size:10px;color:#e8f1e4}.weekly-bar-track{height:82px;width:100%;display:flex;align-items:flex-end;justify-content:center}.weekly-bar-track span{display:block;width:min(22px,80%);min-height:3px;background:linear-gradient(180deg,#c6f36b,#789b3e);border-radius:5px 5px 0 0}.weekly-bar-col small{font-size:8px;color:#9ba99f;white-space:nowrap}.weekly-total{margin-top:9px;font-size:11px;color:#aab7aa}\n@media(max-width:520px){.trend-row{grid-template-columns:68px 1fr auto;gap:5px;font-size:10px}.trend-summary b{font-size:16px}.weekly-bars{gap:4px}}\n";document.head.appendChild(analyticsStyle);
 var workoutUiStyle=document.createElement('style');workoutUiStyle.textContent="\n.exercise-pager{margin:12px 0 14px;padding:14px 16px;border:1px solid #354532;border-radius:16px;background:linear-gradient(130deg,#1a281d,#111914)}\n.pager-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.pager-kicker{font-size:10px;letter-spacing:.14em;font-weight:900;color:#c6f36b}.pager-count{font-size:13px;color:#e5efdf;font-weight:750}\n.pager-track{height:4px;background:#2b392d;border-radius:99px;margin:10px 0 13px;overflow:hidden}.pager-track span{display:block;height:100%;width:0;background:#c6f36b;border-radius:99px;transition:width .2s}\n.pager-controls{display:flex;align-items:center;justify-content:space-between;gap:8px}.pager-controls button{font-size:12px;padding:9px 11px}.pager-controls button:disabled{opacity:.35;cursor:default;transform:none}.pager-swipe-hint{font-size:10px;color:#9ba99f;text-align:center}\n#exercises>.exercise[hidden]{display:none!important}\nbody #restClock.rest-clock{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:120;width:154px;padding:10px;border:1px solid #52664b;border-radius:20px;background:rgba(15,23,18,.96);color:#f3f7f2;box-shadow:0 12px 40px #0009;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}\n.rest-ring-wrap{width:112px;height:112px;position:relative;margin:0 auto 8px}.rest-ring{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}.rest-ring-track,.rest-ring-progress{fill:none;stroke-width:7}.rest-ring-track{stroke:#344336}.rest-ring-progress{stroke:#c6f36b;stroke-linecap:round;transition:stroke-dashoffset .22s linear}.rest-complete .rest-ring-progress{stroke:#9bdc77}\n.rest-ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.rest-label{font-size:9px;letter-spacing:.16em;font-weight:900;color:#a8b6a8}.rest-ring-center strong{font-size:25px;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-.04em}.rest-state{font-size:8px;letter-spacing:.12em;font-weight:850;color:#c6f36b;margin-top:3px}\n.rest-controls{display:flex;justify-content:center;gap:5px}.rest-controls button{padding:7px 8px;font-size:10px;border-radius:9px;min-width:0}.rest-controls #restPause{background:#c6f36b;color:#11170d;border-color:#c6f36b}.rest-reset{display:block;width:100%;padding:5px!important;margin-top:5px;background:transparent!important;border:0!important;color:#9ba99f!important;font-size:10px!important}\n@media(max-width:520px){body #restClock.rest-clock{right:10px;bottom:calc(10px + env(safe-area-inset-bottom));width:140px;padding:8px;border-radius:18px}.rest-ring-wrap{width:100px;height:100px}.rest-ring-center strong{font-size:23px}.pager-swipe-hint{max-width:110px}}\n";document.head.appendChild(workoutUiStyle);
 var originalDraw=draw;
 state.settings=state.settings||{calorieTarget:2300,proteinTarget:130};
@@ -219,7 +220,70 @@ function mountExercisePager(){
  });
  show(pagerIndex);
 }
-draw=function(){originalDraw();enhanceWorkout();mountExercisePager()};
+
+/* Historical training analytics built from existing working-set and check-in records. */
+var selectedTrendExercise=null;
+function addAnalyticsPanel(){
+ var progress=$('progressList');if(!progress||$('trainingAnalytics'))return;
+ var panel=document.createElement('div');panel.id='trainingAnalytics';panel.className='card training-analytics';
+ panel.innerHTML='<div class="analytics-heading"><div><h2>Training analytics</h2><p class="small">Historical trends from your existing logged working sets. Nothing new to enter.</p></div></div><label>Exercise trend<select id="trendExercise"></select></label><div id="exerciseTrend"></div><div class="analytics-divider"></div><h3>Eight-week training volume</h3><p class="small">Logged working sets per week. Warm-ups are excluded.</p><div id="weeklySetTrend"></div>';
+ progress.insertAdjacentElement('afterend',panel);
+ $('trendExercise').onchange=function(){selectedTrendExercise=$('trendExercise').value;drawExerciseTrend()};
+}
+function exerciseNamesForAnalytics(){
+ var names=Object.values(days).reduce(function(all,d){d.items.forEach(function(x){if(all.indexOf(x[0])<0)all.push(x[0])});return all},[]);
+ state.logs.forEach(function(x){if(x.name&&names.indexOf(x.name)<0)names.push(x.name)});
+ return names;
+}
+function trendMetric(log){
+ var unit=log.unit||'lb',load=Number(log.load)||0,reps=Number(log.reps)||0;
+ if(unit==='lb')return {value:reps>0&&reps<=12?load*(1+reps/30):load,label:'Estimated 1RM (lb)',detail:load+' lb × '+reps};
+ if(unit==='in')return {value:load,label:'Box height (in)',detail:load+' in · '+reps+' reps'};
+ if(unit==='reps')return {value:reps,label:'Reps per set',detail:reps+' reps'};
+ if(unit==='seconds')return {value:reps,label:'Duration (sec)',detail:reps+' sec'};
+ return {value:load||reps,label:'Recorded value',detail:load+' '+unit+' × '+reps};
+}
+function drawExerciseTrend(){
+ var box=$('exerciseTrend'),select=$('trendExercise');if(!box||!select)return;
+ var name=select.value||selectedTrendExercise;
+ var logs=state.logs.filter(function(x){return !x.warmup&&sameExerciseLog(x,name)&&x.date});
+ var sessions={};
+ logs.forEach(function(log){
+  var key=log.date+'|'+(log.day||''),metric=trendMetric(log);
+  if(!sessions[key]||metric.value>sessions[key].value)sessions[key]={date:log.date,day:log.day||'',value:metric.value,label:metric.label,detail:metric.detail};
+ });
+ var points=Object.keys(sessions).map(function(k){return sessions[k]}).sort(function(a,b){return a.date.localeCompare(b.date)}).slice(-16);
+ if(!points.length){box.innerHTML='<p class="analytics-empty">No working-set history for this exercise yet. Your future logs will appear here automatically.</p>';return}
+ var values=points.map(function(p){return p.value}),min=Math.min.apply(null,values),max=Math.max.apply(null,values);
+ if(max===min){min=Math.max(0,min-1);max=max+1}
+ var coords=points.map(function(p,i){return {x:points.length===1?160:32+i*256/(points.length-1),y:126-(p.value-min)/(max-min)*88}});
+ var path=coords.map(function(p,i){return (i?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1)}).join(' ');
+ var dots=coords.map(function(p,i){return '<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="4" class="trend-dot"><title>'+esc(points[i].date+' · '+points[i].detail+' · '+points[i].value.toFixed(1)+' '+points[i].label)+'</title></circle>'}).join('');
+ var first=points[0].date.slice(5),last=points[points.length-1].date.slice(5),latest=points[points.length-1];
+ var best=points.reduce(function(a,b){return b.value>a.value?b:a},points[0]);
+ var rows=points.slice().reverse().slice(0,8).map(function(p){return '<div class="trend-row"><span>'+esc(p.date)+'</span><span>'+esc(p.detail)+'</span><b>'+p.value.toFixed(1)+'</b></div>'}).join('');
+ box.innerHTML='<div class="trend-summary"><div><span class="small">Latest session</span><b>'+latest.value.toFixed(1)+' <small>'+esc(latest.label)+'</small></b></div><div><span class="small">Best logged</span><b>'+best.value.toFixed(1)+' <small>'+esc(best.label)+'</small></b></div></div><div class="trend-chart"><svg viewBox="0 0 320 160" role="img" aria-label="'+esc(name)+' historical performance trend"><line x1="28" y1="126" x2="292" y2="126" class="trend-axis"/><line x1="28" y1="82" x2="292" y2="82" class="trend-grid"/><line x1="28" y1="38" x2="292" y2="38" class="trend-grid"/><path d="'+path+'" class="trend-line"/>'+dots+'<text x="28" y="148" class="trend-date">'+esc(first)+'</text><text x="292" y="148" text-anchor="end" class="trend-date">'+esc(last)+'</text></svg></div><p class="small">'+points.length+' logged session'+(points.length===1?'':'s')+' shown · '+esc(latest.label)+'. Estimated 1RM is a trend estimate, not a tested max.</p><div class="trend-history">'+rows+'</div>';
+}
+function isoDate(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function drawWeeklySetTrend(){
+ var box=$('weeklySetTrend');if(!box)return;
+ var monday=new Date();monday.setHours(12,0,0,0);monday.setDate(monday.getDate()-(monday.getDay()+6)%7);
+ var weeks=[];
+ for(var i=7;i>=0;i--){var start=new Date(monday);start.setDate(start.getDate()-i*7);var end=new Date(start);end.setDate(end.getDate()+6);var a=isoDate(start),z=isoDate(end);var count=state.logs.filter(function(x){return !x.warmup&&x.date>=a&&x.date<=z}).length;weeks.push({start:a,count:count})}
+ var max=1;weeks.forEach(function(w){if(w.count>max)max=w.count});
+ box.innerHTML='<div class="weekly-bars">'+weeks.map(function(w){return '<div class="weekly-bar-col"><b>'+w.count+'</b><div class="weekly-bar-track"><span style="height:'+Math.max(3,w.count/max*100)+'%"></span></div><small>'+w.start.slice(5)+'</small></div>'}).join('')+'</div><div class="weekly-total">'+weeks[weeks.length-1].count+' working sets logged this week · '+weeks.reduce(function(a,w){return a+w.count},0)+' across 8 weeks</div>';
+}
+function drawAnalytics(){
+ var select=$('trendExercise');if(!select)return;
+ var names=exerciseNamesForAnalytics(),previous=selectedTrendExercise||select.value;
+ select.innerHTML=names.map(function(n){return '<option value="'+esc(n)+'">'+esc(n)+'</option>'}).join('');
+ if(names.indexOf(previous)>=0)select.value=previous;else{selectedTrendExercise=names[0]||null;if(names.length)select.value=names[0]}
+ selectedTrendExercise=select.value;
+ drawExerciseTrend();drawWeeklySetTrend();
+}
+window.addEventListener('traininghq:local-save',function(){drawAnalytics()});
+
+draw=function(){originalDraw();enhanceWorkout();mountExercisePager();drawAnalytics()};
 
 /* Deadline-based rest timer: elapsed time is derived from Date.now(), not interval ticks. */
 var REST_TIMER_KEY='trainingHQRestTimer_v1',restTimer=null,restTimerInterval=null,restTimerAlerted=false;
@@ -325,7 +389,7 @@ function bindExtra(){
  $('addActivity').onclick=function(){if(+$('activityMinutes').value<=0){alert('Enter activity duration in minutes.');return}state.activities.push({date:today(),type:$('activityType').value,minutes:+$('activityMinutes').value,intensity:$('activityIntensity').value,notes:$('activityNotes').value});save();$('activityMinutes').value='';$('activityNotes').value='';drawExtra()};
   $('calTarget').onchange=function(){state.settings.calorieTarget=+$('calTarget').value;save();drawExtra()}; $('proTarget').onchange=function(){state.settings.proteinTarget=+$('proTarget').value;save();drawExtra()};
 }
-addTabs();addBodyCompAndPRs();$('calTarget').value=state.settings.calorieTarget;$('proTarget').value=state.settings.proteinTarget;bindExtra();drawExtra();updateVolume();
+addTabs();addBodyCompAndPRs();addAnalyticsPanel();drawAnalytics();$('calTarget').value=state.settings.calorieTarget;$('proTarget').value=state.settings.proteinTarget;bindExtra();drawExtra();updateVolume();
 var oldDrawProgress=drawProgress;drawProgress=function(){oldDrawProgress();updateVolume();drawPersonalRecords()};drawPersonalRecords();
 draw();
 })();
