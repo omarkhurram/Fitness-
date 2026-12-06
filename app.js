@@ -263,6 +263,7 @@ function renderRestTimer(){
  $('restState').textContent=remaining<=0?'COMPLETE':restTimer.running?'COUNTING DOWN':'PAUSED';
  $('restPause').textContent=restTimer.running?'Pause':'Resume';
  out.classList.toggle('rest-complete',remaining<=0);
+ if(remaining<=0&&restTimerInterval){clearInterval(restTimerInterval);restTimerInterval=null}
 }
 function startRest(seconds){
  var ms=Math.max(1,Number(seconds)||60)*1000;
@@ -278,7 +279,7 @@ if(restTimer){
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&restTimer)renderRestTimer()});
 window.addEventListener('pageshow',function(){if(restTimer)renderRestTimer()});
 
-function startRest(s){clearInterval(window.trainingRest);var left=s;var out=$('restClock');if(!out){out=document.createElement('div');out.id='restClock';out.className='rest-clock';document.body.appendChild(out)}function tick(){out.textContent='REST · '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(left<=0){clearInterval(window.trainingRest);out.textContent='REST COMPLETE';if(navigator.vibrate)navigator.vibrate([150,80,150]);return}left--}tick();window.trainingRest=setInterval(tick,1000)}
+
 function addTabs(){
  var nav=document.querySelector('nav'),main=document.querySelector('main');
  var tabs=[['recovery','Recovery'],['nutrition','Nutrition'],['activity','Hybrid activity']];
