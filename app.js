@@ -176,7 +176,7 @@ function enhanceWorkout(){
    var s=+btn.dataset.v2set,load=card.querySelector('[data-v2load="'+s+'"]').value,reps=+card.querySelector('[data-v2reps="'+s+'"]').value,rir=card.querySelector('[data-v2rir="'+s+'"]').value;
    if(load===''||!reps||rir===''||+rir<0||+rir>10){alert(name==='Box jump'?'Enter box height, reps and a quality score from 0–10.':'Enter load, reps and RIR for this working set.');return}
    var old=state.logs.findIndex(function(l){return l.date===today()&&l.day===day&&sameExerciseLog(l,name)&&l.set===s&&!l.warmup});
-   var item={date:today(),day:day,name:name,set:s,load:+load,reps:reps,rir:+rir,unit:ex[4],warmup:false};
+   var item={date:today(),day:day,name:name,set:s,load:+load,reps:reps,rir:+rir,unit:ex[4],warmup:false,updatedAt:new Date().toISOString()};
    if(old>=0)state.logs[old]=item;else state.logs.push(item);save();btn.textContent='Saved';drawProgress();updateVolume();
   }});
   var rest=(name.indexOf('jump')>=0||name.indexOf('Jump')>=0)?120:((name.indexOf('press')>=0||name.indexOf('squat')>=0||name.indexOf('row')>=0||name.indexOf('Pull')>=0)?150:75);
