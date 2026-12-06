@@ -24,8 +24,7 @@ self.addEventListener("fetch",event=>{
   // Never intercept third-party exercise media. In particular, do not turn a
   // failed Cloudflare R2 MP4 request into the cached app HTML document.
   if(url.origin!==self.location.origin)return;
-  if(request.destination==="video"||request.destination==="audio"||
-     /\\.(mp4|webm|ogv|gif)$/i.test(url.pathname))return;
+  if(request.destination==="video"||request.destination==="audio")return;
 
   event.respondWith(
     caches.match(request).then(cached=>{
