@@ -78,9 +78,9 @@ var demoVideos={
  'Overhead cable triceps extension':'cable-rope-high-pulley-overhead-triceps-extension',
  'Dumbbell shrugs':'dumbbell-shrug',
  'Hammer curls':'dumbbell-cross-body-hammer-curl',
- 'Farmer carry':'dumbbell-farmers-walk',
+ 'Farmer carry':null,
  'Cable crunch (optional)':'cable-kneeling-crunch',
- 'Box jump':'box-jump'
+ 'Box jump':null
 };
 var demoLabels={
  'Smith-machine bench press':'Barbell bench demonstration · Smith-machine setup differs',
