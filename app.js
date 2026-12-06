@@ -61,8 +61,8 @@ var demoVideos={
  'Chest-supported row':'cable-straight-back-seated-row-v-grip',
  'Chest-supported machine row':null,
  'Incline dumbbell press':'dumbbell-incline-bench-press',
- 'Cable lateral raise':'cable-lateral-raise',
- 'EZ-bar preacher curl':'lever-preacher-curl',
+ 'Cable lateral raise':null,
+ 'EZ-bar preacher curl':null,
  'Incline DB curl (hammer up, supinated down)':'dumbbell-incline-hammer-curl',
  'Pull-up / assisted pull-up':'pull-up-shoulder-grip',
  'Seated cable row':'cable-straight-back-seated-row-v-grip',
@@ -77,10 +77,10 @@ var demoVideos={
  'Pec deck fly':'lever-pec-deck-fly',
  'Overhead cable triceps extension':'cable-rope-high-pulley-overhead-triceps-extension',
  'Dumbbell shrugs':'dumbbell-shrug',
- 'Hammer curls':'dumbbell-cross-body-hammer-curl',
- 'Farmer carry':null,
+ 'Hammer curls':'dumbbell-hammer-curl',
+ 'Farmer carry':'dumbbell-farmers-walk',
  'Cable crunch (optional)':'cable-kneeling-crunch',
- 'Box jump':null
+ 'Box jump':'box-jump'
 };
 var demoLabels={
  'Smith-machine bench press':'Barbell bench demonstration · Smith-machine setup differs',
@@ -201,6 +201,22 @@ function mountExercisePager(){
  var nav=document.createElement('div');nav.id='exercisePager';nav.className='exercise-pager';
  nav.innerHTML='<div class="pager-top"><span class="pager-kicker">YOUR SESSION</span><span class="pager-count" id="pagerCount"></span></div><div class="pager-track"><span id="pagerFill"></span></div><div class="pager-controls"><button type="button" id="pagerPrev" aria-label="Previous exercise">← Previous</button><span class="pager-swipe-hint">Swipe to move between exercises</span><button type="button" id="pagerNext">Next exercise →</button></div>';
  var first=cards[0];host.insertBefore(nav,first);
+ function syncSlideMedia(activeCard){
+  cards.forEach(function(card){
+   card.querySelectorAll('.exercise-demo video').forEach(function(video){
+    if(card!==activeCard){video.pause();return}
+    video.muted=true;video.playsInline=true;
+    if(video.readyState===0)video.load();
+    var play=function(){
+     if(card.hidden)return;
+     var result=video.play();
+     if(result&&typeof result.catch==='function')result.catch(function(){});
+    };
+    if(video.readyState>=2)play();
+    else video.addEventListener('canplay',play,{once:true});
+   });
+  });
+ }
  function show(index){
   pagerIndex=Math.max(0,Math.min(index,cards.length-1));
   cards.forEach(function(card,i){card.hidden=i!==pagerIndex;card.setAttribute('aria-hidden',i===pagerIndex?'false':'true')});
@@ -209,6 +225,7 @@ function mountExercisePager(){
   $('pagerPrev').disabled=pagerIndex===0;
   $('pagerNext').disabled=pagerIndex===cards.length-1;
   $('pagerNext').textContent=pagerIndex===cards.length-1?'Session end':'Next exercise →';
+  syncSlideMedia(cards[pagerIndex]);
  }
  $('pagerPrev').onclick=function(){show(pagerIndex-1)};
  $('pagerNext').onclick=function(){show(pagerIndex+1)};
