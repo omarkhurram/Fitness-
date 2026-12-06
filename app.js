@@ -57,14 +57,14 @@ var formGuides={
 var demoVideos={
  'Bench press':'barbell-bench-press',
  'Bench press (volume)':'barbell-bench-press',
- 'Smith-machine bench press':'barbell-bench-press',
+ 'Smith-machine bench press':null,
  'Chest-supported row':'cable-straight-back-seated-row-v-grip',
  'Chest-supported machine row':null,
  'Incline dumbbell press':'dumbbell-incline-bench-press',
  'Cable lateral raise':'cable-lateral-raise',
  'EZ-bar preacher curl':'lever-preacher-curl',
  'Incline DB curl (hammer up, supinated down)':'dumbbell-incline-hammer-curl',
- 'Pull-up / assisted pull-up':'band-assisted-pull-up',
+ 'Pull-up / assisted pull-up':'pull-up-shoulder-grip',
  'Seated cable row':'cable-straight-back-seated-row-v-grip',
  'Machine shoulder press':null,
  'Reverse pec deck':'lever-seated-reverse-fly',
@@ -106,11 +106,12 @@ var youtubeDemos={
  'Farmer carry':{id:'nqGfgIVteoM',title:'Dumbbell farmer carry · setup and walking demonstration',start:70,end:120}
 };
 function demoVideo(name){
- if(name==='Incline DB curl (hammer up, supinated down)')return '<div class="exercise-demo"><div class="demo-heading">Two grip positions · combine these phases</div><div class="demo-video-grid"><div><video controls muted loop playsinline preload="metadata" poster="https://pub-585d42eb1aa64a67aedf483ec328d3fe.r2.dev/exercise-posters/male/dumbbell-incline-hammer-curl.jpg"><source src="https://pub-585d42eb1aa64a67aedf483ec328d3fe.r2.dev/exercise-videos/male/dumbbell-incline-hammer-curl.mp4" type="video/mp4"></video><p class="small">Concentric · hammer grip up</p></div><div><video controls muted loop playsinline preload="metadata" poster="https://pub-585d42eb1aa64a67aedf483ec328d3fe.r2.dev/exercise-posters/male/dumbbell-incline-curl.jpg"><source src="https://pub-585d42eb1aa64a67aedf483ec328d3fe.r2.dev/exercise-videos/male/dumbbell-incline-curl.mp4" type="video/mp4"></video><p class="small">Eccentric · palms-up lower</p></div></div><p class="small">These are separate reference clips for the two halves of your hybrid rep; follow the written grip-change instructions.</p></div>';
+ if(name==='Incline DB curl (hammer up, supinated down)')return '<div class="exercise-demo"><div class="demo-heading">Two grip positions · combine these phases</div><div class="demo-video-grid"><div><video controls autoplay muted loop playsinline webkit-playsinline preload="auto" poster="https://pub-585d42eb1aa64a67aedf483ec328d3fe.r2.dev/exercise-posters/male/dumbbell-incline-hammer-curl.jpg"><source src="https://pub-585d42eb1aa64a67aedf483ec328d3fe.r2.dev/exercise-videos/male/dumbbell-incline-hammer-curl.mp4" type="video/mp4"></video><p class="small">Concentric · hammer grip up</p></div><div><video controls autoplay muted loop playsinline webkit-playsinline preload="auto" poster="https://pub-585d42eb1aa64a67aedf483ec328d3fe.r2.dev/exercise-posters/male/dumbbell-incline-curl.jpg"><source src="https://pub-585d42eb1aa64a67aedf483ec328d3fe.r2.dev/exercise-videos/male/dumbbell-incline-curl.mp4" type="video/mp4"></video><p class="small">Eccentric · palms-up lower</p></div></div><p class="small">These are separate reference clips for the two halves of your hybrid rep; follow the written grip-change instructions.</p></div>';
+ if(name==='Smith-machine bench press')return '<div class="exercise-demo"><div class="demo-heading">Smith-machine bench press · setup and form clip</div><div class="demo-video-frame"><iframe src="https://player.vimeo.com/video/1009461137" title="Smith-machine bench press · 30-second form guide" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div><p class="small">Short visual reference for bench placement, bar path and controlled reps. Set the Smith safeties just below your normal bottom position.</p></div>';
  var slug=demoVideos[name];
  if(slug){
   var url='https://pub-585d42eb1aa64a67aedf483ec328d3fe.r2.dev/exercise-videos/male/'+slug+'.mp4';
-  return '<div class="exercise-demo"><div class="demo-heading">3D exercise demonstration</div><video controls muted loop playsinline preload="metadata" poster="https://pub-585d42eb1aa64a67aedf483ec328d3fe.r2.dev/exercise-posters/male/'+slug+'.jpg"><source src="'+url+'" type="video/mp4">Your browser does not support video.</video><p class="small">'+esc(demoLabels[name]||'Looping 3D movement demonstration with highlighted working muscles. Follow the written setup and technique cues below.')+'</p></div>';
+  return '<div class="exercise-demo"><div class="demo-heading">3D exercise demonstration</div><video controls autoplay muted loop playsinline webkit-playsinline preload="auto" poster="https://pub-585d42eb1aa64a67aedf483ec328d3fe.r2.dev/exercise-posters/male/'+slug+'.jpg"><source src="'+url+'" type="video/mp4">Your browser does not support video.</video><p class="small">'+esc(demoLabels[name]||'Looping 3D movement demonstration with highlighted working muscles. Follow the written setup and technique cues below.')+'</p></div>';
  }
  var yt=youtubeDemos[name];
  if(yt){var clip=yt.start!=null?'?start='+yt.start+'&end='+yt.end:'';return '<div class="exercise-demo"><div class="demo-heading">'+esc(yt.title)+'</div><div class="demo-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/'+yt.id+clip+'" title="'+esc(yt.title)+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="small">Exercise-specific filmed demonstration. Follow the written setup and ROM cues for your programmed variation.</p></div>';}
