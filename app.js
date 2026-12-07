@@ -101,7 +101,7 @@ var youtubeDemos={
  'Pec deck fly':{id:'3jYo5cMU3d4',title:'Handle-style pec deck fly · setup and form'},
  'Machine shoulder press':{id:'Gkk-6q7Rq-s',title:'Selectorized machine shoulder press · DeltaBolic'},
  'Chest-supported machine row':{id:'kBiaTHyKH0Y',title:'Chest-supported machine row · quick technique demo'},
- 'Cable lateral raise':{id:'QjynyjVAXv0',title:'Single-arm low-cable lateral raise · short demonstration'},
+ 'Cable lateral raise':{id:'3jwrf7UYpYY',title:'Single-arm low-cable lateral raise · Red Dot Fitness'},
  'EZ-bar preacher curl':{id:'Zbs3ko8ycyg',title:'EZ-bar preacher curl · PureGym demonstration'},
  'Box jump':{id:'HCIq4Yc4PXs',title:'Box jump · Barbell Logic quick technique guide'},
  'Farmer carry':{id:'nqGfgIVteoM',title:'Dumbbell farmer carry · setup and walking demonstration',start:70,end:120}
@@ -113,7 +113,8 @@ function demoVideo(name){
  var doctorCoachFiles={
   'Cable lateral raise':'doctorcoach-cable-lateral-raise.mp4',
   'Chest-supported machine row':'doctorcoach-chest-row.mp4',
-  'EZ-bar preacher curl':'doctorcoach-preacher-curl.mp4'
+  'EZ-bar preacher curl':'doctorcoach-preacher-curl.mp4',
+  'Pull-up / assisted pull-up':'doctorcoach-pullup.mp4'
  };
  var parts=[];
  if(yt){
