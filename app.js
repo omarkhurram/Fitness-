@@ -109,15 +109,26 @@ var youtubeDemos={
 function demoVideo(name){
  if(name==='Incline DB curl (hammer up, supinated down)')return '<div class="exercise-demo"><div class="demo-heading">Two grip positions · combine these phases</div><div class="demo-video-grid"><div><video controls autoplay muted loop playsinline webkit-playsinline preload="auto" poster="https://pub-585d42eb1aa64a67aedf483ec328d3fe.r2.dev/exercise-posters/male/dumbbell-incline-hammer-curl.jpg"><source src="https://pub-585d42eb1aa64a67aedf483ec328d3fe.r2.dev/exercise-videos/male/dumbbell-incline-hammer-curl.mp4" type="video/mp4"></video><p class="small">Concentric · hammer grip up</p></div><div><video controls autoplay muted loop playsinline webkit-playsinline preload="auto" poster="https://pub-585d42eb1aa64a67aedf483ec328d3fe.r2.dev/exercise-posters/male/dumbbell-incline-curl.jpg"><source src="https://pub-585d42eb1aa64a67aedf483ec328d3fe.r2.dev/exercise-videos/male/dumbbell-incline-curl.mp4" type="video/mp4"></video><p class="small">Eccentric · palms-up lower</p></div></div><p class="small">These are separate reference clips for the two halves of your hybrid rep; follow the written grip-change instructions.</p></div>';
  if(name==='Smith-machine bench press')return '<div class="exercise-demo"><div class="demo-heading">Smith-machine bench press · setup and form clip</div><div class="demo-video-frame"><iframe src="https://player.vimeo.com/video/1009461137" title="Smith-machine bench press · 30-second form guide" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div><p class="small">Short visual reference for bench placement, bar path and controlled reps. Set the Smith safeties just below your normal bottom position.</p></div>';
- var slug=demoVideos[name];
- if(slug){
+ var yt=youtubeDemos[name],slug=demoVideos[name];
+ var doctorCoachFiles={
+  'Cable lateral raise':'doctorcoach-cable-lateral-raise.mp4',
+  'Chest-supported machine row':'doctorcoach-chest-row.mp4',
+  'EZ-bar preacher curl':'doctorcoach-preacher-curl.mp4'
+ };
+ var parts=[];
+ if(yt){
+  var clip=yt.start!=null?'?start='+yt.start+'&end='+yt.end:'';
+  parts.push('<div class="exercise-demo"><div class="demo-heading">Filmed demonstration · '+esc(yt.title)+'</div><div class="demo-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/'+yt.id+clip+'" title="'+esc(yt.title)+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="small">Filmed exercise-specific reference. Use the written setup and technique cues below.</p></div>');
+ }
+ var doctorCoachFile=doctorCoachFiles[name];
+ if(doctorCoachFile){
+  parts.push('<div class="exercise-demo"><div class="demo-heading">3D muscle animation</div><video controls autoplay muted loop playsinline webkit-playsinline preload="metadata"><source src="/Fitness-/exercise-demos/'+doctorCoachFile+'" type="video/mp4">Your browser does not support video.</video><p class="small">3D anatomical movement reference. The filmed demonstration above shows the exact equipment variation.</p></div>');
+ } else if(slug){
   var localFile=localDemoFiles[slug];
   var url=localFile?'/Fitness-/exercise-demos/'+localFile:'https://pub-585d42eb1aa64a67aedf483ec328d3fe.r2.dev/exercise-videos/male/'+slug+'.mp4';
-  return '<div class="exercise-demo"><div class="demo-heading">3D exercise demonstration</div><video controls autoplay muted loop playsinline webkit-playsinline preload="auto" '+(localFile?'':' poster="https://pub-585d42eb1aa64a67aedf483ec328d3fe.r2.dev/exercise-posters/male/'+slug+'.jpg"')+'><source src="'+url+'" type="video/mp4">Your browser does not support video.</video><p class="small">'+esc(demoLabels[name]||'Looping 3D movement demonstration with highlighted working muscles. Follow the written setup and technique cues below.')+'</p></div>';
+  parts.push('<div class="exercise-demo"><div class="demo-heading">3D exercise demonstration</div><video controls autoplay muted loop playsinline webkit-playsinline preload="metadata" '+(localFile?'':' poster="https://pub-585d42eb1aa64a67aedf483ec328d3fe.r2.dev/exercise-posters/male/'+slug+'.jpg"')+'><source src="'+url+'" type="video/mp4">Your browser does not support video.</video><p class="small">'+esc(demoLabels[name]||'Looping 3D movement demonstration with highlighted working muscles. Follow the written setup and technique cues below.')+'</p></div>');
  }
- var yt=youtubeDemos[name];
- if(yt){var clip=yt.start!=null?'?start='+yt.start+'&end='+yt.end:'';return '<div class="exercise-demo"><div class="demo-heading">'+esc(yt.title)+'</div><div class="demo-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/'+yt.id+clip+'" title="'+esc(yt.title)+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="small">Exercise-specific filmed demonstration. Follow the written setup and ROM cues for your programmed variation.</p></div>';}
- return '';
+ return parts.length?parts.join(''):'';
 }
 function renderFormGuide(name){
  var g=formGuides[name];if(!g)return '';
