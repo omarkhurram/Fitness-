@@ -61,7 +61,7 @@ var demoVideos={
  'Chest-supported row':'cable-straight-back-seated-row-v-grip',
  'Chest-supported machine row':null,
  'Incline dumbbell press':'dumbbell-incline-bench-press',
- 'Cable lateral raise':null,
+ 'Cable lateral raise':'cable-lateral-raise',
  'EZ-bar preacher curl':null,
  'Incline DB curl (hammer up, supinated down)':'dumbbell-incline-hammer-curl',
  'Pull-up / assisted pull-up':'pull-up-shoulder-grip',
@@ -82,6 +82,7 @@ var demoVideos={
  'Cable crunch (optional)':'cable-kneeling-crunch',
  'Box jump':'box-jump'
 };
+var localDemoFiles={'barbell-bench-press':'demo-4.mp4','cable-lateral-raise':'demo-19.mp4','cable-pushdown-rope-attachment':'demo-23.mp4','cable-rope-high-pulley-overhead-triceps-extension':'demo-24.mp4','dumbbell-incline-bench-press':'demo-42.mp4','dumbbell-shrug':'demo-51.mp4','lever-pec-deck-fly':'demo-70.mp4','lever-standing-calf-raise':'demo-74.mp4'};
 var demoLabels={
  'Smith-machine bench press':'Barbell bench demonstration · Smith-machine setup differs',
  'Chest-supported row':'Seated cable row demonstration · chest-supported machine setup differs',
@@ -110,8 +111,9 @@ function demoVideo(name){
  if(name==='Smith-machine bench press')return '<div class="exercise-demo"><div class="demo-heading">Smith-machine bench press · setup and form clip</div><div class="demo-video-frame"><iframe src="https://player.vimeo.com/video/1009461137" title="Smith-machine bench press · 30-second form guide" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div><p class="small">Short visual reference for bench placement, bar path and controlled reps. Set the Smith safeties just below your normal bottom position.</p></div>';
  var slug=demoVideos[name];
  if(slug){
-  var url='https://pub-585d42eb1aa64a67aedf483ec328d3fe.r2.dev/exercise-videos/male/'+slug+'.mp4';
-  return '<div class="exercise-demo"><div class="demo-heading">3D exercise demonstration</div><video controls autoplay muted loop playsinline webkit-playsinline preload="auto" poster="https://pub-585d42eb1aa64a67aedf483ec328d3fe.r2.dev/exercise-posters/male/'+slug+'.jpg"><source src="'+url+'" type="video/mp4">Your browser does not support video.</video><p class="small">'+esc(demoLabels[name]||'Looping 3D movement demonstration with highlighted working muscles. Follow the written setup and technique cues below.')+'</p></div>';
+  var localFile=localDemoFiles[slug];
+  var url=localFile?'/Fitness-/exercise-demos/'+localFile:'https://pub-585d42eb1aa64a67aedf483ec328d3fe.r2.dev/exercise-videos/male/'+slug+'.mp4';
+  return '<div class="exercise-demo"><div class="demo-heading">3D exercise demonstration</div><video controls autoplay muted loop playsinline webkit-playsinline preload="auto" '+(localFile?'':' poster="https://pub-585d42eb1aa64a67aedf483ec328d3fe.r2.dev/exercise-posters/male/'+slug+'.jpg"')+'><source src="'+url+'" type="video/mp4">Your browser does not support video.</video><p class="small">'+esc(demoLabels[name]||'Looping 3D movement demonstration with highlighted working muscles. Follow the written setup and technique cues below.')+'</p></div>';
  }
  var yt=youtubeDemos[name];
  if(yt){var clip=yt.start!=null?'?start='+yt.start+'&end='+yt.end:'';return '<div class="exercise-demo"><div class="demo-heading">'+esc(yt.title)+'</div><div class="demo-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/'+yt.id+clip+'" title="'+esc(yt.title)+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="small">Exercise-specific filmed demonstration. Follow the written setup and ROM cues for your programmed variation.</p></div>';}
