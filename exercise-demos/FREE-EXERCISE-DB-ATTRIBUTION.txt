@@ -1,0 +1,3 @@
+Exercise demonstration videos in this folder are from Free Exercise DB with Videos (https://github.com/luisaraujoc/free-exercise-db-api), distributed under the MIT License. The source dataset is mirrored by OdunDavies/forge (https://github.com/OdunDavies/forge); original source URLs are recorded in its src/data/exercise-media.json manifest. See LICENSE.txt for the retained MIT license notice.
+
+Added local source clips: demo-3 (Band Assisted Pull-up), demo-16 (Wide Grip Cable Lat Pulldown), demo-28 (Seated Cable Row V-Grip), and demo-43 (Dumbbell Incline Curl).

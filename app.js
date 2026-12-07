@@ -77,12 +77,12 @@ var demoVideos={
  'Pec deck fly':'lever-pec-deck-fly',
  'Overhead cable triceps extension':'cable-rope-high-pulley-overhead-triceps-extension',
  'Dumbbell shrugs':'dumbbell-shrug',
- 'Hammer curls':'dumbbell-hammer-curl',
+ 'Hammer curls':null,
  'Farmer carry':'dumbbell-farmers-walk',
  'Cable crunch (optional)':'cable-kneeling-crunch',
  'Box jump':'box-jump'
 };
-var localDemoFiles={'barbell-bench-press':'demo-4.mp4','cable-lateral-raise':'demo-19.mp4','cable-pushdown-rope-attachment':'demo-23.mp4','cable-rope-high-pulley-overhead-triceps-extension':'demo-24.mp4','dumbbell-incline-bench-press':'demo-42.mp4','dumbbell-shrug':'demo-51.mp4','lever-pec-deck-fly':'demo-70.mp4','lever-standing-calf-raise':'demo-74.mp4'};
+var localDemoFiles={'barbell-bench-press':'demo-4.mp4','cable-lateral-raise':'demo-19.mp4','cable-pushdown-rope-attachment':'demo-23.mp4','cable-rope-high-pulley-overhead-triceps-extension':'demo-24.mp4','dumbbell-incline-bench-press':'demo-42.mp4','dumbbell-shrug':'demo-51.mp4','lever-pec-deck-fly':'demo-70.mp4','lever-standing-calf-raise':'demo-74.mp4','pull-up-shoulder-grip':'demo-3.mp4','cable-pulldown':'demo-16.mp4','cable-straight-back-seated-row-v-grip':'demo-28.mp4'};
 var demoLabels={
  'Smith-machine bench press':'Barbell bench demonstration · Smith-machine setup differs',
  'Chest-supported row':'Seated cable row demonstration · chest-supported machine setup differs',
@@ -110,24 +110,17 @@ function demoVideo(name){
  if(name==='Incline DB curl (hammer up, supinated down)')return '<div class="exercise-demo"><div class="demo-heading">Two grip positions · combine these phases</div><div class="demo-video-grid"><div><video controls autoplay muted loop playsinline webkit-playsinline preload="auto" poster="https://pub-585d42eb1aa64a67aedf483ec328d3fe.r2.dev/exercise-posters/male/dumbbell-incline-hammer-curl.jpg"><source src="https://pub-585d42eb1aa64a67aedf483ec328d3fe.r2.dev/exercise-videos/male/dumbbell-incline-hammer-curl.mp4" type="video/mp4"></video><p class="small">Concentric · hammer grip up</p></div><div><video controls autoplay muted loop playsinline webkit-playsinline preload="auto" poster="https://pub-585d42eb1aa64a67aedf483ec328d3fe.r2.dev/exercise-posters/male/dumbbell-incline-curl.jpg"><source src="https://pub-585d42eb1aa64a67aedf483ec328d3fe.r2.dev/exercise-videos/male/dumbbell-incline-curl.mp4" type="video/mp4"></video><p class="small">Eccentric · palms-up lower</p></div></div><p class="small">These are separate reference clips for the two halves of your hybrid rep; follow the written grip-change instructions.</p></div>';
  if(name==='Smith-machine bench press')return '<div class="exercise-demo"><div class="demo-heading">Smith-machine bench press · setup and form clip</div><div class="demo-video-frame"><iframe src="https://player.vimeo.com/video/1009461137" title="Smith-machine bench press · 30-second form guide" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div><p class="small">Short visual reference for bench placement, bar path and controlled reps. Set the Smith safeties just below your normal bottom position.</p></div>';
  var yt=youtubeDemos[name],slug=demoVideos[name];
- var doctorCoachFiles={
-  'Cable lateral raise':'doctorcoach-cable-lateral-raise.mp4',
-  'Chest-supported machine row':'doctorcoach-chest-row.mp4',
-  'EZ-bar preacher curl':'doctorcoach-preacher-curl.mp4',
-  'Pull-up / assisted pull-up':'doctorcoach-pullup.mp4'
- };
  var parts=[];
+ if(name==='Hammer curls')parts.push('<div class="exercise-demo"><div class="demo-heading">Seated double-arm hammer curl · original Instagram Reel</div><div class="demo-video-frame"><iframe src="https://www.instagram.com/reel/DBbcURhOOGS/embed/" title="Seated double-arm hammer curl demonstration" loading="lazy" allowtransparency="true" allowfullscreen></iframe></div><p class="small"><a href="https://www.instagram.com/reel/DBbcURhOOGS/?xtok=MWt2c3Q5MnNoZmVhaA==" target="_blank" rel="noopener">Open the original Reel on Instagram</a></p></div>');
  if(yt){
   var clip=yt.start!=null?'?start='+yt.start+'&end='+yt.end:'';
   parts.push('<div class="exercise-demo"><div class="demo-heading">Filmed demonstration · '+esc(yt.title)+'</div><div class="demo-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/'+yt.id+clip+'" title="'+esc(yt.title)+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="small">Filmed exercise-specific reference. Use the written setup and technique cues below.</p></div>');
  }
- var doctorCoachFile=doctorCoachFiles[name];
- if(doctorCoachFile){
-  parts.push('<div class="exercise-demo"><div class="demo-heading">3D muscle animation</div><video controls autoplay muted loop playsinline webkit-playsinline preload="metadata"><source src="/Fitness-/exercise-demos/'+doctorCoachFile+'" type="video/mp4">Your browser does not support video.</video><p class="small">3D anatomical movement reference. The filmed demonstration above shows the exact equipment variation.</p></div>');
- } else if(slug){
+ if(slug){
   var localFile=localDemoFiles[slug];
   var url=localFile?'/Fitness-/exercise-demos/'+localFile:'https://pub-585d42eb1aa64a67aedf483ec328d3fe.r2.dev/exercise-videos/male/'+slug+'.mp4';
-  parts.push('<div class="exercise-demo"><div class="demo-heading">3D exercise demonstration</div><video controls autoplay muted loop playsinline webkit-playsinline preload="metadata" '+(localFile?'':' poster="https://pub-585d42eb1aa64a67aedf483ec328d3fe.r2.dev/exercise-posters/male/'+slug+'.jpg"')+'><source src="'+url+'" type="video/mp4">Your browser does not support video.</video><p class="small">'+esc(demoLabels[name]||'Looping 3D movement demonstration with highlighted working muscles. Follow the written setup and technique cues below.')+'</p></div>');
+  var localNote=slug==='pull-up-shoulder-grip'?'Band-assisted pull-up 3D variation; use the assistance level prescribed for your set.':slug==='cable-pulldown'?'Wide-grip cable pulldown 3D variation; match your programmed grip and machine setup.':slug==='cable-straight-back-seated-row-v-grip'?'Seated V-grip cable row 3D demonstration; match the cable station and neutral-grip handle.':(demoLabels[name]||'Looping 3D movement demonstration with highlighted working muscles. Follow the written setup and technique cues below.');
+  parts.push('<div class="exercise-demo"><div class="demo-heading">3D exercise demonstration</div><video controls autoplay muted loop playsinline webkit-playsinline preload="metadata" '+(localFile?'':' poster="https://pub-585d42eb1aa64a67aedf483ec328d3fe.r2.dev/exercise-posters/male/'+slug+'.jpg"')+'><source src="'+url+'" type="video/mp4">Your browser does not support video.</video><p class="small">'+esc(localNote)+'</p></div>');
  }
  return parts.length?parts.join(''):'';
 }
