@@ -1,4 +1,4 @@
-const CACHE="training-hq-v52";
+const CACHE="training-hq-v53";
 const ASSETS=["./","./index.html","./manifest.webmanifest","./icon.svg","./app.js","./cloud-sync.js","./ui-refinement.js"];
 
 self.addEventListener("install",event=>{
