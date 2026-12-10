@@ -63,7 +63,7 @@ var demoVideos={
  'Chest-supported row':'cable-straight-back-seated-row-v-grip',
  'Chest-supported machine row':null,
  'Incline dumbbell press':'dumbbell-incline-bench-press',
- 'Cable lateral raise':'cable-one-arm-lateral-raise',
+ 'Cable lateral raise':'cable-lateral-raise',
  'EZ-bar preacher curl':null,
  'Incline DB curl (hammer up, supinated down)':'dumbbell-incline-hammer-curl',
  'Pull-up / assisted pull-up':'pull-up-shoulder-grip',
@@ -107,7 +107,7 @@ var youtubeDemos={
  'Pec deck fly':{id:'3jYo5cMU3d4',title:'Handle-style pec deck fly · setup and form'},
  'Machine shoulder press':{id:'Gkk-6q7Rq-s',title:'Selectorized machine shoulder press · DeltaBolic'},
  'Chest-supported machine row':{id:'kBiaTHyKH0Y',title:'Chest-supported machine row · quick technique demo'},
- 'Cable lateral raise':{id:'3jwrf7UYpYY',title:'Single-arm low-cable lateral raise · Red Dot Fitness'},
+ 
  'EZ-bar preacher curl':{id:'Zbs3ko8ycyg',title:'EZ-bar preacher curl · PureGym demonstration'},
  'Box jump':{id:'HCIq4Yc4PXs',title:'Box jump · Barbell Logic quick technique guide'},
  'Farmer carry':{id:'nqGfgIVteoM',title:'Dumbbell farmer carry · setup and walking demonstration',start:70,end:120}
