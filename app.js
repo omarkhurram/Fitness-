@@ -85,18 +85,6 @@ var demoVideos={
  'Box jump':null
 };
 var localDemoFiles={'barbell-bench-press':'demo-4.mp4','cable-lateral-raise':'demo-19.mp4','cable-pushdown-rope-attachment':'demo-23.mp4','cable-rope-high-pulley-overhead-triceps-extension':'demo-24.mp4','dumbbell-incline-bench-press':'demo-42.mp4','dumbbell-shrug':'demo-51.mp4','lever-pec-deck-fly':'demo-70.mp4','lever-standing-calf-raise':'demo-74.mp4','cable-pulldown':'demo-16.mp4','cable-straight-back-seated-row-v-grip':'demo-28.mp4'};
-var demoLabels={
- 'Smith-machine bench press':'Barbell bench demonstration · Smith-machine setup differs',
- 'Chest-supported row':'Seated cable row demonstration · chest-supported machine setup differs',
- 'Machine shoulder press':'Selectorized shoulder-press machine demonstration · match your machine seat and handle path',
- 'Smith-machine squat':'Smith-machine squat demonstration · set safeties and foot position for your machine',
-
- 'Incline DB curl (hammer up, supinated down)':'Two-part demonstration: neutral-grip incline curl on the way up, then supinated incline curl on the way down',
- 'Cable lateral raise':'Single-arm low-cable lateral raise · exact unilateral 3D variation',
- 'EZ-bar cable triceps pushdown':'3D bar pushdown reference · use the EZ-style attachment specified in the written guide',
- 'Lat pulldown':'Wide-grip front lat pulldown',
- 'Smith-machine squat':'Smith-machine squat reference · adjust foot position and safeties to your machine'
-};
 var youtubeDemos={
  'Countermovement jump':{id:'85FvMEHl3Vo',title:'Countermovement / vertical jump · Catalyst Athletics'},
  'Approach jump':{id:'A5LAxy-fD0I',title:'Volleyball approach jump · Drees Performance Training'},
