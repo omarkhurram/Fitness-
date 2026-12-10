@@ -63,7 +63,7 @@ var demoVideos={
  'Chest-supported row':'cable-straight-back-seated-row-v-grip',
  'Chest-supported machine row':null,
  'Incline dumbbell press':'dumbbell-incline-bench-press',
- 'Cable lateral raise':'cable-lateral-raise',
+ 'Cable lateral raise':null,
  'EZ-bar preacher curl':null,
  'Incline DB curl (hammer up, supinated down)':'dumbbell-incline-hammer-curl',
  'Pull-up / assisted pull-up':'pull-up-shoulder-grip',
@@ -145,6 +145,7 @@ function demoVideo(name){
 function renderFormGuide(name){
  var g=formGuides[name];if(!g)return '';
  var graphic='';
+ if(name==='Cable lateral raise') graphic="<svg viewBox=\"0 0 220 132\" role=\"img\" aria-label=\"Animated single-arm low cable lateral raise\"><path d=\"M12 112 H208\" stroke=\"#46564b\" stroke-width=\"2\"/><rect x=\"13\" y=\"69\" width=\"15\" height=\"42\" rx=\"3\" fill=\"#526356\"/><circle cx=\"29\" cy=\"91\" r=\"5\" fill=\"#c6f36b\"/><path d=\"M29 91 L90 103\" stroke=\"#c6f36b\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"111\" cy=\"19\" r=\"9\" fill=\"#dce9dc\"/><path d=\"M111 29 L111 76 L94 108 M111 47 L91 61\" stroke=\"#dce9dc\" stroke-width=\"6\" stroke-linecap=\"round\" fill=\"none\"/><g class=\"lateral-arm\"><path d=\"M111 47 L151 74 L177 91\" stroke=\"#c6f36b\" stroke-width=\"6\" stroke-linecap=\"round\" fill=\"none\"/><circle cx=\"177\" cy=\"91\" r=\"4\" fill=\"#c6f36b\"/><path d=\"M177 91 L29 91\" stroke=\"#c6f36b\" stroke-width=\"1.8\" stroke-dasharray=\"4 3\" fill=\"none\"/></g><path d=\"M179 27 V8 M174 14 L179 7 L184 14\" stroke=\"#c6f36b\" stroke-width=\"2\" fill=\"none\"/><text x=\"145\" y=\"9\" fill=\"#c6f36b\" font-size=\"9\">RAISE</text><text x=\"8\" y=\"126\" fill=\"#9fb09f\" font-size=\"9\">LOW PULLEY · ONE ARM AT A TIME</text><style>@keyframes lateralSweep{0%,100%{transform:rotate(38deg)}50%{transform:rotate(-48deg)}}.lateral-arm{transform-box:view-box;transform-origin:111px 47px;animation:lateralSweep 2.8s ease-in-out infinite}</style></svg>";
 
  return '<details class="form-guide" open><summary>Form & setup</summary><div class="form-layout">'+demoVideo(name)+''+(graphic?'<div class="form-graphic">'+graphic+'</div>':'')+'<div class="exercise-cues"><b>Setup</b><p>'+esc(g.setup)+'</p>'+(g.attachment?'<p><b>Attachment:</b> '+esc(g.attachment)+'</p>':'')+'<b>Do</b><p>'+esc(g.steps)+'</p><b>Key cues</b><ul>'+g.cues.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul><p><b>Range:</b> '+esc(g.rom)+'</p><p><b>Avoid:</b> '+esc(g.avoid)+'</p>'+(g.jeff?'<p><b>Jeff Nippard technique reference:</b> '+esc(g.jeff)+'</p>':'')+'</div></div></details>';
 }
