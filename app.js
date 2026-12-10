@@ -112,6 +112,7 @@ var youtubeDemos={
  'Box jump':{id:'HCIq4Yc4PXs',title:'Box jump · Barbell Logic quick technique guide'},
  'Farmer carry':{id:'nqGfgIVteoM',title:'Dumbbell farmer carry · setup and walking demonstration',start:70,end:120}
 };
+youtubeDemos['Machine shoulder press']={id:'SgyUoY0IZ7A',title:'Jeff Nippard · machine shoulder press demonstration',start:349,end:382};
 youtubeDemos['Bench press']={id:'8Qpl_zdEo8k',title:'Jeff Nippard · bench press demonstration',start:1258,end:1328};
 youtubeDemos['Bench press (volume)']=youtubeDemos['Bench press'];
 youtubeDemos['Incline dumbbell press']={id:'8Qpl_zdEo8k',title:'Jeff Nippard · incline press demonstration',start:1835,end:1875};
